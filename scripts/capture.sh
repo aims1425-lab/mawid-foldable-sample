@@ -5,7 +5,8 @@ set -u
 OUT=${1:-shots}; LOC=${2:-ar-SA}; mkdir -p "$OUT"
 PKG=sa.sample.mawid
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell cmd locale set-app-locales $PKG --locales "$LOC" || true
+adb shell am start -W -n $PKG/.MainActivity --es locale "$LOC" >/dev/null; sleep 5
+log "app locales: $(adb shell cmd locale get-app-locales $PKG 2>&1 | tr -d '\r')"
 adb shell settings put system user_rotation 0
 log() { echo "$*" | tee -a "$OUT/log.txt"; }
 shot() {  # shot <name> <w> <h>
