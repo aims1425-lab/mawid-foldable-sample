@@ -17,6 +17,7 @@ shot() {  # shot <name> <w> <h>
   adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 6
   adb exec-out screencap -p > "$OUT/$n-raw.png"
   log "$n override ${w}x${h} -> $OUT/$n-raw.png"
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb exec-out cat /sdcard/ui.xml > "$OUT/$n-ui.xml"
   adb shell dumpsys window displays | grep -E "cur=|app=" | head -2 | tee -a "$OUT/log.txt"
 }
 adb emu fold 2>/dev/null; sleep 3; adb emu unfold; sleep 6
