@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Planted defects (fictional QA demo): D1 back arrow not mirrored, D2 fixed 360dp column pinned left (no adaptive
+     layout on wide screens), D3 gravity=left + paddingLeft (Arabic left-aligned), D4 phone text with the label after the
+     number, D5 fixed-width button truncates Arabic, D6 untranslated "Settings". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#F4F6F8">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="#FFF3CD" android:padding="8dp" android:gravity="center"
+        android:text="@string/banner" android:textColor="#664D03" android:textSize="14sp" />
+
+    <LinearLayout android:layout_width="360dp" android:layout_height="match_parent"
+        android:layout_gravity="left" android:orientation="vertical" android:background="#FFFFFF"
+        android:layoutDirection="ltr">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+            android:orientation="horizontal" android:background="#0B5C6B" android:gravity="center_vertical">
+            <TextView android:layout_width="48dp" android:layout_height="match_parent" android:gravity="center"
+                android:text="@string/back" android:textColor="#FFFFFF" android:textSize="22sp" />
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="@string/title" android:textColor="#FFFFFF" android:textSize="20sp"
+                android:textDirection="rtl" android:paddingRight="16dp" />
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingLeft="16dp" android:paddingTop="16dp" android:gravity="left"
+            android:text="@string/next_label" android:textColor="#555555" android:textSize="14sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingLeft="16dp" android:gravity="left"
+            android:text="@string/next_value" android:textColor="#111111" android:textSize="18sp" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingLeft="16dp" android:paddingTop="16dp" android:gravity="left"
+            android:text="@string/phone_label" android:textColor="#555555" android:textSize="14sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingLeft="16dp" android:gravity="left" android:textDirection="ltr"
+            android:text="@string/phone_value" android:textColor="#111111" android:textSize="18sp" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingLeft="16dp" android:paddingTop="16dp" android:gravity="left"
+            android:text="@string/branch" android:textColor="#111111" android:textSize="16sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingLeft="16dp" android:paddingTop="8dp" android:gravity="left"
+            android:text="@string/price" android:textColor="#111111" android:textSize="16sp" />
+
+        <Button android:layout_width="150dp" android:layout_height="52dp" android:layout_marginTop="24dp"
+            android:layout_marginLeft="16dp" android:maxLines="1" android:ellipsize="end"
+            android:text="@string/book" android:textSize="16sp" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingLeft="16dp" android:paddingTop="24dp" android:gravity="left"
+            android:text="@string/settings" android:textColor="#0B5C6B" android:textSize="16sp" />
+    </LinearLayout>
+</LinearLayout>
